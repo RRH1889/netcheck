@@ -81,7 +81,8 @@
       var btn = document.getElementById('goBtn'), st = document.getElementById('st'), dl = document.getElementById('dl');
       btn.disabled = true; dl.innerText = '0.0'; st.innerText = 'Checking ping...';
       try {
-        var base = 'https://cloudflare.com';
+       var d = 'https://cloudflare.com';
+var base = 'https://' + d + '/__down?bytes=';
         var t0 = performance.now();
         await fetch(base + '0&r=' + Math.random(), { cache: 'no-store' });
         var p1 = performance.now() - t0;
