@@ -99,7 +99,7 @@
           mbps = ((buf.byteLength * 8) / ((performance.now() - s) / 1000)) / 1000000;
           dl.innerText = mbps.toFixed(1);
         }
-        document.getElementById('grade').innerText = mbps >= 100 ? 'Fast' : (mbps >= 25 ? 'Good' : 'Slow');
+       
         st.innerText = 'Done! Click Start to test again.';
       } catch (e) {
         st.innerText = 'Test blocked. Disable ad-blockers and retry.';
