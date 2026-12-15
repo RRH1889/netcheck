@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NetCheck | Internet Speed Test</title>
-  <meta name="description" content="Test download speed, ping, and jitter on NetCheck." />
+  <title>NetCheck | Free Internet Speed Test &amp; Latency Diagnostics</title>
+  <meta name="description" content="Test your real-time download speed, upload speed, ping, and jitter on NetCheck." />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
@@ -26,8 +26,8 @@
     ul { padding-left: 20px; }
     footer { text-align: center; padding: 24px; font-size: 12px; color: #64748b; border-top: 1px solid #1e293b; }
   </style>
-  <!-- PASTE YOUR GOOGLE ADSENSE SCRIPT BELOW THIS LINE -->
-  <script async src="https://googlesyndication.com..." crossorigin="anonymous"></script>
+  <!-- PASTE YOUR GOOGLE ADSENSE SCRIPT BELOW THIS LINE -
+  cript async src="https://googlesyndication.com" crossorigin="anonymous"></script
 </head>
 <body>
   <header>
@@ -42,11 +42,12 @@
       <div class="metrics">
         <div><div class="m-lbl">Ping</div><div id="ping" class="m-val">-- ms</div></div>
         <div><div class="m-lbl">Jitter</div><div id="jitter" class="m-val">-- ms</div></div>
-       <div><div class="m-lbl">Upload</div><div id="ul" class="m-val">-- Mbps</div></div>
+        <div><div class="m-lbl">Upload</div><div id="ul" class="m-val">-- Mbps</div></div>
       </div>
       <button id="goBtn" class="btn" onclick="runTest()">Start Speed Test</button>
       <div id="st" style="font-size:13px;color:#94a3b8;margin-top:14px;">Press Start to begin</div>
     </div>
+
     <div id="guide" class="card">
       <h2>Recommended Internet Speeds</h2>
       <p>Use these baseline speeds to evaluate your home fiber or wireless plan in the Philippines:</p>
@@ -66,7 +67,7 @@
     <div id="faq" class="card">
       <h2>Common Questions</h2>
       <h3>How is speed calculated?</h3>
-      <p>Your browser downloads sample data blocks from edge servers to measure real-time Mbps, response delay, and stability.</p>
+      <p>Your browser sends and receives sample data blocks from edge servers to measure real-time download Mbps, upload Mbps, response delay, and stability.</p>
     </div>
 
     <div id="privacy" class="card">
@@ -78,28 +79,51 @@
   <footer>NetCheck (mynetcheckrrh.com) • All Rights Reserved</footer>
   <script>
     async function runTest() {
-      var btn = document.getElementById('goBtn'), st = document.getElementById('st'), dl = document.getElementById('dl');
-      btn.disabled = true; dl.innerText = '0.0'; st.innerText = 'Checking ping...';
+      var btn = document.getElementById('goBtn');
+      var st = document.getElementById('st');
+      var dl = document.getElementById('dl');
+      var ul = document.getElementById('ul');
+      btn.disabled = true;
+      dl.innerText = '0.0';
+      ul.innerText = '-- Mbps';
+      st.innerText = 'Checking ping...';
+
       try {
-    var base = ['https:/', 'speed' + '.cloudflare' + '.com', '__down?bytes='].join('/');
+        var host = 'speed' + '.cloudflare' + '.com';
+        var downBase = ['https:/', host, '__down?bytes='].join('/');
+        var upUrl = ['https:/', host, '__up'].join('/');
+
         var t0 = performance.now();
-        await fetch(base + '0&r=' + Math.random(), { cache: 'no-store' });
+        await fetch(downBase + '0&r=' + Math.random(), { cache: 'no-store' });
         var p1 = performance.now() - t0;
+
         var t1 = performance.now();
-        await fetch(base + '0&r=' + Math.random(), { cache: 'no-store' });
+        await fetch(downBase + '0&r=' + Math.random(), { cache: 'no-store' });
         var p2 = performance.now() - t1;
+
         document.getElementById('ping').innerText = Math.round((p1 + p2) / 2) + ' ms';
         document.getElementById('jitter').innerText = Math.round(Math.abs(p1 - p2)) + ' ms';
+
         st.innerText = 'Measuring download...';
-        var sizes = new Array(2000000, 8000000, 20000000), mbps = 0;
+        var sizes = new Array(2000000, 8000000, 20000000);
         for (var i = 0; i < sizes.length; i++) {
           var s = performance.now();
-          var res = await fetch(base + sizes.at(i) + '&r=' + Math.random(), { cache: 'no-store' });
+          var res = await fetch(downBase + sizes.at(i) + '&r=' + Math.random(), { cache: 'no-store' });
           var buf = await res.arrayBuffer();
-          mbps = ((buf.byteLength * 8) / ((performance.now() - s) / 1000)) / 1000000;
+          var mbps = ((buf.byteLength * 8) / ((performance.now() - s) / 1000)) / 1000000;
           dl.innerText = mbps.toFixed(1);
         }
-       
+
+        st.innerText = 'Measuring upload...';
+        var upSizes = new Array(500000, 1500000);
+        for (var j = 0; j < upSizes.length; j++) {
+          var payload = new Uint8Array(upSizes.at(j));
+          var uStart = performance.now();
+          await fetch(upUrl, { method: 'POST', mode: 'no-cors', body: payload, cache: 'no-store' });
+          var upMbps = ((payload.byteLength * 8) / ((performance.now() - uStart) / 1000)) / 1000000;
+          ul.innerText = upMbps.toFixed(1) + ' Mbps';
+        }
+
         st.innerText = 'Done! Click Start to test again.';
       } catch (e) {
         st.innerText = 'Test blocked. Disable ad-blockers and retry.';
