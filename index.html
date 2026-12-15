@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NetCheck | Free Internet Speed Test &amp; Latency Diagnostics</title>
-  <meta name="description" content="Test your real-time download speed, ping, and jitter on NetCheck. Check recommended internet speeds for remote work, Zoom, gaming, and streaming in the Philippines." />
+  <title>NetCheck | Internet Speed Test</title>
+  <meta name="description" content="Check download speed, ping, and jitter on NetCheck." />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
@@ -24,46 +24,64 @@
     h3 { font-size: 16px; font-weight: 700; color: #f8fafc; margin: 16px 0 6px; }
     p, li { font-size: 14px; color: #cbd5e1; margin-bottom: 10px; }
     ul { padding-left: 20px; }
-    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }
-    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #334155; }
-    th { color: #38bdf8; text-transform: uppercase; font-size: 11px; }
     footer { text-align: center; padding: 24px; font-size: 12px; color: #64748b; border-top: 1px solid #1e293b; }
   </style>
   <!-- PASTE YOUR GOOGLE ADSENSE SCRIPT RIGHT BELOW THIS LINE -->
+  <script async src="https://googlesyndication.com...">
+  
 </head>
+<body>
+  <header>
+    <div class="logo">Net<span>Check</span></div>
+    <nav><a href="#guide">Guide</a><a href="#faq">FAQ</a><a href="#privacy">Privacy &amp; Contact</a></nav>
+  </header>
+  <div class="wrap">
+    <div class="card center">
+      <div style="font-size:12px;font-weight:700;color:#38bdf8;text-transform:uppercase;">Download Speed</div>
+      <div id="dl" class="speed">0.0</div>
+      <div style="font-size:14px;color:#94a3b8;font-weight:700;">Mbps</div>
+      <div class="metrics">
+        <div><div class="m-lbl">Ping</div><div id="ping" class="m-val">-- ms</div></div>
+        <div><div class="m-lbl">Jitter</div><div id="jitter" class="m-val">-- ms</div></div>
+        <div><div class="m-lbl">Status</div><div id="grade" class="m-val">Ready</div></div>
+      </div>
+      <button id="goBtn" class="btn" onclick="runTest()">Start Speed Test</button>
+      <div id="st" style="font-size:13px;color:#94a3b8;margin-top:14px;">Press Start to begin</div>
+    </div>
+
     <div id="guide" class="card">
-      <h2>Internet Speed Guide</h2>
-      <p>Check recommended speeds for remote work, streaming, and gaming in the Philippines.</p>
+      <h2>Recommended Internet Speeds</h2>
+      <p>Use these baseline speeds to evaluate your home fiber or wireless plan in the Philippines:</p>
       <ul>
-        <li><strong>Remote Work &amp; Zoom:</strong> 25 – 50 Mbps (Ping under 50 ms)</li>
-        <li><strong>4K Video Streaming:</strong> 25 Mbps per stream (Ping under 80 ms)</li>
-        <li><strong>Online Gaming (Valorant, MLBB):</strong> 15 – 30 Mbps (Ping under 35 ms)</li>
-        <li><strong>Multi-Device Household:</strong> 100 – 300+ Mbps (Ping under 40 ms)</li>
+        <li><strong>Video Calls &amp; Remote Work:</strong> 25 to 50 Mbps with ping under 50 ms.</li>
+        <li><strong>Ultra HD Video Streaming:</strong> 25 Mbps per screen with ping under 80 ms.</li>
+        <li><strong>Online Multiplayer Gaming:</strong> 15 to 30 Mbps with ping under 35 ms.</li>
+        <li><strong>Busy Family Households:</strong> 100 Mbps or higher for multiple devices.</li>
       </ul>
-      <h3>Quick Tips for Better Wi-Fi</h3>
+      <h3>Tips to Improve Wi-Fi Performance</h3>
       <ul>
-        <li><strong>Use 5 GHz Wi-Fi:</strong> Faster speeds and less interference than 2.4 GHz.</li>
-        <li><strong>Plug In Ethernet:</strong> Direct CAT6 cable lowers ping and jitter on PLDT, Globe, or Converge.</li>
+        <li><strong>Connect to 5 GHz:</strong> Switch from 2.4 GHz to 5 GHz for higher throughput near your router.</li>
+        <li><strong>Use Wired Ethernet:</strong> Plug a network cable directly into your modem to cut latency spikes.</li>
       </ul>
     </div>
 
     <div id="faq" class="card">
-      <h2>Frequently Asked Questions</h2>
-      <h3>How does NetCheck measure speed?</h3>
-      <p>NetCheck downloads test packets in your browser to calculate real-time Mbps, ping, and jitter.</p>
+      <h2>Common Questions</h2>
+      <h3>How is speed calculated?</h3>
+      <p>Your browser downloads sample data blocks from edge servers to measure real-time Mbps, response delay, and stability.</p>
     </div>
 
     <div id="privacy" class="card">
-      <h2>Privacy Policy &amp; Contact</h2>
-      <p><strong>Privacy Policy:</strong> NetCheck (mynetcheckrrh.com) runs tests locally without storing personal browsing history. Third-party services like Google AdSense may use cookies to display relevant ads.</p>
-      <p><strong>Contact:</strong> Reach our team at <strong>support@mynetcheckrrh.com</strong>.</p>
+      <h2>Privacy &amp; Contact</h2>
+      <p><strong>Privacy Notice:</strong> NetCheck (mynetcheckrrh.com) runs tests locally inside your browser and does not save personal files. Advertising partners such as Google AdSense may use cookies to show relevant ads.</p>
+      <p><strong>Contact:</strong> Email us at <strong>support@mynetcheckrrh.com</strong> for inquiries.</p>
     </div>
   </div>
-  <footer>NetCheck (mynetcheckrrh.com) • Free Internet Speed Test</footer>
+  <footer>NetCheck (mynetcheckrrh.com) • All Rights Reserved</footer>
   <script>
     async function runTest() {
       var btn = document.getElementById('goBtn'), st = document.getElementById('st'), dl = document.getElementById('dl');
-      btn.disabled = true; dl.innerText = '0.0'; st.innerText = 'Measuring ping...';
+      btn.disabled = true; dl.innerText = '0.0'; st.innerText = 'Checking ping...';
       try {
         var u = 'https://cloudflare.com';
         var t0 = performance.now();
@@ -74,7 +92,7 @@
         var p2 = performance.now() - t1;
         document.getElementById('ping').innerText = Math.round((p1 + p2) / 2) + ' ms';
         document.getElementById('jitter').innerText = Math.round(Math.abs(p1 - p2)) + ' ms';
-        st.innerText = 'Testing download speed...';
+        st.innerText = 'Measuring download...';
         var sizes = new Array(2000000, 8000000, 20000000), mbps = 0;
         for (var i = 0; i < sizes.length; i++) {
           var s = performance.now();
@@ -83,10 +101,10 @@
           mbps = ((buf.byteLength * 8) / ((performance.now() - s) / 1000)) / 1000000;
           dl.innerText = mbps.toFixed(1);
         }
-        document.getElementById('grade').innerText = mbps >= 100 ? 'Ultra Fast' : (mbps >= 25 ? 'Good' : 'Slow');
-        st.innerText = 'Test complete! Click Start to test again.';
+        document.getElementById('grade').innerText = mbps >= 100 ? 'Fast' : (mbps >= 25 ? 'Good' : 'Slow');
+        st.innerText = 'Done! Click Start to test again.';
       } catch (e) {
-        st.innerText = 'Connection blocked. Disable ad-blockers and try again.';
+        st.innerText = 'Test blocked. Disable ad-blockers and retry.';
       }
       btn.disabled = false;
     }
