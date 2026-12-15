@@ -102,7 +102,7 @@
       document.getElementById('ping').innerText = avg + ' ms';
       document.getElementById('jitter').innerText = jit + ' ms';
       st.innerText = 'Testing download speed...';
-      var sizes =, mbps = 0;
+    var sizes = new Array(2000000, 8000000, 20000000), mbps = 0;
       for (var j = 0; j < sizes.length; j++) {
         var s = performance.now();
         var res = await fetch('https://cloudflare.com' + sizes[j] + '&r=' + Math.random(), { cache: 'no-store' });
