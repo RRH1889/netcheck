@@ -30,88 +30,65 @@
     footer { text-align: center; padding: 24px; font-size: 12px; color: #64748b; border-top: 1px solid #1e293b; }
   </style>
   <!-- PASTE YOUR GOOGLE ADSENSE SCRIPT RIGHT BELOW THIS LINE -->
-  <script async src="https://googlesyndication.com..." crossorigin="anonymous"></script>
 </head>
-<body>
-  <header>
-    <div class="logo">Net<span>Check</span></div>
-    <nav><a href="#guide">Speed Guide</a><a href="#faq">FAQ</a><a href="#privacy">Privacy &amp; Contact</a></nav>
-  </header>
-  <div class="wrap">
-    <div class="card center">
-      <div style="font-size:12px;font-weight:700;color:#38bdf8;text-transform:uppercase;">Live Download Speed</div>
-      <div id="dl" class="speed">0.0</div>
-      <div style="font-size:14px;color:#94a3b8;font-weight:700;">Mbps</div>
-      <div class="metrics">
-        <div><div class="m-lbl">Ping</div><div id="ping" class="m-val">-- ms</div></div>
-        <div><div class="m-lbl">Jitter</div><div id="jitter" class="m-val">-- ms</div></div>
-        <div><div class="m-lbl">Rating</div><div id="grade" class="m-val">Ready</div></div>
-      </div>
-      <button id="goBtn" class="btn" onclick="runTest()">Start Speed Test</button>
-      <div id="st" style="font-size:13px;color:#94a3b8;margin-top:14px;">Click Start to test your connection speed</div>
-    </div>
-
     <div id="guide" class="card">
-      <h2>Internet Speed Guide: How Much Mbps Do You Need?</h2>
-      <p>Whether you work remotely from home in the Philippines, attend daily Zoom meetings, or play online games, knowing your real download speed and ping helps you spot ISP throttling and Wi-Fi bottlenecks.</p>
-      <table>
-        <thead><tr><th>Online Activity</th><th>Recommended Speed</th><th>Ideal Ping</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Remote Work / Virtual Assistant (Zoom &amp; Cloud)</strong></td><td>25 – 50 Mbps</td><td>Under 50 ms</td></tr>
-          <tr><td><strong>4K Video Streaming (Netflix &amp; YouTube)</strong></td><td>25 Mbps per stream</td><td>Under 80 ms</td></tr>
-          <tr><td><strong>Competitive Online Gaming (Valorant, MLBB, Dota 2)</strong></td><td>15 – 30 Mbps</td><td>Under 35 ms</td></tr>
-          <tr><td><strong>Multi-Device Household (4+ Phones &amp; Laptops)</strong></td><td>100 – 300+ Mbps</td><td>Under 40 ms</td></tr>
-        </tbody>
-      </table>
-      <h3>3 Quick Ways to Fix Slow Wi-Fi &amp; High Ping</h3>
+      <h2>Internet Speed Guide</h2>
+      <p>Check recommended speeds for remote work, streaming, and gaming in the Philippines.</p>
       <ul>
-        <li><strong>Switch to 5 GHz Wi-Fi:</strong> Connect to your router's 5G network instead of 2.4G for faster speeds and less interference.</li>
-        <li><strong>Use an Ethernet Cable:</strong> For remote work calls or gaming, plugging a CAT6 cable directly into your PLDT, Globe, or Converge modem eliminates Wi-Fi jitter.</li>
-        <li><strong>Upgrade Aging Routers:</strong> Standard ISP modems struggle with multiple walls; a dual-band Wi-Fi 6 mesh system improves coverage across concrete rooms.</li>
+        <li><strong>Remote Work &amp; Zoom:</strong> 25 – 50 Mbps (Ping under 50 ms)</li>
+        <li><strong>4K Video Streaming:</strong> 25 Mbps per stream (Ping under 80 ms)</li>
+        <li><strong>Online Gaming (Valorant, MLBB):</strong> 15 – 30 Mbps (Ping under 35 ms)</li>
+        <li><strong>Multi-Device Household:</strong> 100 – 300+ Mbps (Ping under 40 ms)</li>
+      </ul>
+      <h3>Quick Tips for Better Wi-Fi</h3>
+      <ul>
+        <li><strong>Use 5 GHz Wi-Fi:</strong> Faster speeds and less interference than 2.4 GHz.</li>
+        <li><strong>Plug In Ethernet:</strong> Direct CAT6 cable lowers ping and jitter on PLDT, Globe, or Converge.</li>
       </ul>
     </div>
 
     <div id="faq" class="card">
       <h2>Frequently Asked Questions</h2>
-      <h3>How does NetCheck measure my internet speed?</h3>
-      <p>NetCheck sends test data packets between your browser and global edge servers to calculate real-time download throughput (Mbps), response latency (ping), and connection stability (jitter).</p>
-      <h3>Why is my speed slower on Wi-Fi than my fiber plan?</h3>
-      <p>Thick concrete walls, distance from the router, background device updates, and peak evening congestion can reduce Wi-Fi speeds compared to your ISP's advertised fiber rate.</p>
+      <h3>How does NetCheck measure speed?</h3>
+      <p>NetCheck downloads test packets in your browser to calculate real-time Mbps, ping, and jitter.</p>
     </div>
 
     <div id="privacy" class="card">
       <h2>Privacy Policy &amp; Contact</h2>
-      <p><strong>Privacy Policy:</strong> NetCheck (mynetcheckrrh.com) respects your privacy. Speed tests run directly in your web browser without storing personal files or browsing history on our servers. We use third-party advertising services, including Google AdSense, which may use cookies to serve relevant ads based on your visits to this and other websites. You can opt out of personalized advertising anytime through Google's Ad Settings.</p>
-      <p><strong>Affiliate Disclosure:</strong> NetCheck may occasionally recommend internet routers, networking gear, or VPN services and earn a small referral commission at no extra cost to you.</p>
-      <p><strong>Contact Us:</strong> Have questions, feedback, or partnership inquiries regarding mynetcheckrrh.com? Reach our team at <strong>support@mynetcheckrrh.com</strong> (or message us via our official site portal).</p>
+      <p><strong>Privacy Policy:</strong> NetCheck (mynetcheckrrh.com) runs tests locally without storing personal browsing history. Third-party services like Google AdSense may use cookies to display relevant ads.</p>
+      <p><strong>Contact:</strong> Reach our team at <strong>support@mynetcheckrrh.com</strong>.</p>
     </div>
   </div>
-  <footer>NetCheck (mynetcheckrrh.com) • Free Internet Speed Test &amp; Network Guide • All Rights Reserved</footer>
+  <footer>NetCheck (mynetcheckrrh.com) • Free Internet Speed Test</footer>
   <script>
     async function runTest() {
       var btn = document.getElementById('goBtn'), st = document.getElementById('st'), dl = document.getElementById('dl');
-      btn.disabled = true; dl.innerText = '0.0'; st.innerText = 'Measuring latency...';
-      var pings = [];
-      for (var i = 0; i < 4; i++) {
+      btn.disabled = true; dl.innerText = '0.0'; st.innerText = 'Measuring ping...';
+      try {
+        var u = 'https://cloudflare.com';
         var t0 = performance.now();
-        await fetch('https://cloudflare.com' + Math.random(), { cache: 'no-store' });
-        pings.push(performance.now() - t0);
+        await fetch(u + '0&r=' + Math.random(), { cache: 'no-store' });
+        var p1 = performance.now() - t0;
+        var t1 = performance.now();
+        await fetch(u + '0&r=' + Math.random(), { cache: 'no-store' });
+        var p2 = performance.now() - t1;
+        document.getElementById('ping').innerText = Math.round((p1 + p2) / 2) + ' ms';
+        document.getElementById('jitter').innerText = Math.round(Math.abs(p1 - p2)) + ' ms';
+        st.innerText = 'Testing download speed...';
+        var sizes = new Array(2000000, 8000000, 20000000), mbps = 0;
+        for (var i = 0; i < sizes.length; i++) {
+          var s = performance.now();
+          var res = await fetch(u + sizes.at(i) + '&r=' + Math.random(), { cache: 'no-store' });
+          var buf = await res.arrayBuffer();
+          mbps = ((buf.byteLength * 8) / ((performance.now() - s) / 1000)) / 1000000;
+          dl.innerText = mbps.toFixed(1);
+        }
+        document.getElementById('grade').innerText = mbps >= 100 ? 'Ultra Fast' : (mbps >= 25 ? 'Good' : 'Slow');
+        st.innerText = 'Test complete! Click Start to test again.';
+      } catch (e) {
+        st.innerText = 'Connection blocked. Disable ad-blockers and try again.';
       }
-      var avg = Math.round(pings.reduce(function(a, b) { return a + b; }, 0) / pings.length);
-      var jit = Math.round(Math.max.apply(null, pings) - Math.min.apply(null, pings));
-      document.getElementById('ping').innerText = avg + ' ms';
-      document.getElementById('jitter').innerText = jit + ' ms';
-      st.innerText = 'Testing download speed...';
-    var sizes = new Array(2000000, 8000000, 20000000), mbps = 0;
-      for (var j = 0; j < sizes.length; j++) {
-        var s = performance.now();
-        var res = await fetch('https://cloudflare.com' + sizes[j] + '&r=' + Math.random(), { cache: 'no-store' });
-        var buf = await res.arrayBuffer();
-        mbps = ((buf.byteLength * 8) / ((performance.now() - s) / 1000)) / 1000000;
-        dl.innerText = mbps.toFixed(1);
-      }
-      document.getElementById('grade').innerText = mbps >= 100 ? 'Ultra Fast' : (mbps >= 25 ? 'Good' : 'Slow');
-      st.innerText = 'Test complete! Click Start to test again.'; btn.disabled = false;
+      btn.disabled = false;
     }
   </script>
 </body>
