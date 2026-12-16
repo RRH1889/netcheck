@@ -3,129 +3,136 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NetCheck | Free Internet Speed Test</title>
-  <meta name="description" content="Test your download speed, upload speed, ping, and jitter on NetCheck." />
+  <title>NetCheck | Free Internet Speed Test (Ping, Jitter, Download &amp; Upload)</title>
+  <meta name="description" content="Test your real-time internet speed, ping, jitter, download, and upload speeds instantly in your browser—plus free online calculators and tools." />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
-    header { background: #1e293b; padding: 16px 24px; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 22px; font-weight: 800; color: #38bdf8; } .logo span { color: #fff; }
+    body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+    header { background: #0f172a; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 20px; font-weight: 800; color: #38bdf8; } .logo span { color: #fff; }
     nav a { color: #cbd5e1; text-decoration: none; font-size: 13px; font-weight: 600; margin-left: 16px; }
-    .wrap { max-width: 820px; margin: 36px auto; padding: 0 20px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 18px; padding: 32px 24px; margin-bottom: 24px; }
-    .center { text-align: center; }
-    .speed { font-size: 64px; font-weight: 900; color: #38bdf8; line-height: 1; margin: 14px 0 6px; }
-    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; background: #0f172a; padding: 16px; border-radius: 12px; }
-    .m-lbl { font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: 700; }
-    .m-val { font-size: 20px; font-weight: 800; margin-top: 4px; }
-    .btn { background: #38bdf8; color: #0f172a; border: none; padding: 15px 38px; font-size: 16px; font-weight: 800; border-radius: 99px; cursor: pointer; }
-    .btn:disabled { opacity: 0.5; }
-    h2 { font-size: 20px; font-weight: 800; color: #38bdf8; margin-bottom: 12px; }
-    h3 { font-size: 16px; font-weight: 700; color: #f8fafc; margin: 16px 0 6px; }
-    p, li { font-size: 14px; color: #cbd5e1; margin-bottom: 10px; }
+    .wrap { max-width: 880px; margin: 32px auto; padding: 0 20px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 26px 22px; margin-bottom: 24px; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
+    .btn { background: #0284c7; color: #fff; border: none; padding: 14px 32px; border-radius: 12px; font-size: 17px; font-weight: 800; cursor: pointer; display: block; margin: 0 auto 20px; }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; text-align: center; }
+    @media (max-width: 650px) { .metrics { grid-template-columns: 1fr 1fr; } }
+    .m-box { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px 10px; }
+    .m-box span { display: block; font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+    .m-box strong { font-size: 24px; font-weight: 900; color: #0f172a; }
+    .m-box small { display: block; font-size: 11px; color: #475569; }
+    #status { text-align: center; font-size: 13px; font-weight: 600; color: #475569; margin-top: 14px; }
+    h2 { font-size: 20px; font-weight: 800; margin-bottom: 12px; }
+    p, li { font-size: 14px; color: #334155; margin-bottom: 10px; }
     ul { padding-left: 20px; }
-    footer { text-align: center; padding: 24px; font-size: 12px; color: #64748b; border-top: 1px solid #1e293b; }
+    footer { text-align: center; padding: 24px; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; }
   </style>
-  <!-- PASTE YOUR GOOGLE ADSENSE SCRIPT BELOW THIS LINE -->
-  <script async src="https://googlesyndication.com..." crossorigin="anonymous"></script>
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2' + '.googlesyndication' + '.com/pagead/js/adsbygoogle.js?client=ca-pub-6728724493431811';
+      document.head.appendChild(s);
+    })();
+  </script>
 </head>
 <body>
   <header>
     <div class="logo">Net<span>Check</span></div>
-    <nav><a href="#guide">Guide</a><a href="#faq">FAQ</a><a href="#privacy">Privacy &amp; Contact</a></nav>
+    <nav><a href="#tools">Free Tools</a><a href="#faq">FAQ</a><a href="#privacy">Privacy</a></nav>
   </header>
   <div class="wrap">
-    <div class="card center">
-      <div style="font-size:12px;font-weight:700;color:#38bdf8;text-transform:uppercase;">Download Speed</div>
-      <div id="dl" class="speed">0.0</div>
-      <div style="font-size:14px;color:#94a3b8;font-weight:700;">Mbps</div>
+    <div class="card">
+      <button id="startBtn" class="btn" onclick="runSpeedTest()">Start Speed Test</button>
       <div class="metrics">
-        <div><div class="m-lbl">Ping</div><div id="ping" class="m-val">-- ms</div></div>
-        <div><div class="m-lbl">Jitter</div><div id="jitter" class="m-val">-- ms</div></div>
-        <div><div class="m-lbl">Upload</div><div id="ul" class="m-val">-- Mbps</div></div>
+        <div class="m-box"><span>Ping</span><strong id="pingOut">--</strong><small>ms</small></div>
+        <div class="m-box"><span>Jitter</span><strong id="jitterOut">--</strong><small>ms</small></div>
+        <div class="m-box"><span>Download</span><strong id="dlOut">--</strong><small>Mbps</small></div>
+        <div class="m-box"><span>Upload</span><strong id="ulOut">--</strong><small>Mbps</small></div>
       </div>
-      <button id="goBtn" class="btn" onclick="runTest()">Start Speed Test</button>
-      <div id="st" style="font-size:13px;color:#94a3b8;margin-top:14px;">Press Start to begin</div>
+      <div id="status">Ready to test your connection</div>
     </div>
-    <div id="guide" class="card">
-      <h2>Recommended Internet Speeds</h2>
-      <p>Use these baseline speeds to evaluate your home fiber or wireless plan in the Philippines:</p>
-      <ul>
-        <li><strong>Video Calls &amp; Remote Work:</strong> 25 to 50 Mbps with ping under 50 ms.</li>
-        <li><strong>Ultra HD Video Streaming:</strong> 25 Mbps per screen with ping under 80 ms.</li>
-        <li><strong>Online Multiplayer Gaming:</strong> 15 to 30 Mbps with ping under 35 ms.</li>
-        <li><strong>Busy Family Households:</strong> 100 Mbps or higher for multiple devices.</li>
-      </ul>
-      <h3>Tips to Improve Wi-Fi Performance</h3>
-      <ul>
-        <li><strong>Connect to 5 GHz:</strong> Switch from 2.4 GHz to 5 GHz for higher throughput near your router.</li>
-        <li><strong>Use Wired Ethernet:</strong> Plug a network cable directly into your modem to cut latency spikes.</li>
-      </ul>
+    <div id="tools" class="card">
+      <h2>More Free Online Tools</h2>
+      <p>Explore our complete collection of free browser-based calculators and utilities:</p>
+      <div id="netTools" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;"></div>
     </div>
-
     <div id="faq" class="card">
-      <h2>Common Questions</h2>
-      <h3>How is speed calculated?</h3>
-      <p>Your browser sends and receives sample data blocks from edge servers to measure real-time download Mbps, upload Mbps, response delay, and stability.</p>
+      <h2>Speed Guide, Frequently Asked Questions &amp; Contact</h2>
+      <p><strong>What is a good internet speed for streaming and video calls?</strong> At least 25 Mbps download and 5 Mbps upload is recommended for smooth HD video calls, 4K streaming, and remote work.</p>
+      <p><strong>Why is my Wi-Fi slower than my fiber plan?</strong> Wi-Fi speed drops through concrete walls and distance from the router. Testing on 5GHz Wi-Fi or a wired Ethernet cable shows your true ISP speed.</p>
+      <p><strong>What do Ping and Jitter mean?</strong> Ping measures response time in milliseconds (under 30 ms is ideal for gaming), while Jitter measures connection stability over time.</p>
+      <p style="margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0;"><strong>About &amp; Contact:</strong> NetCheck provides free network diagnostics and everyday calculators. Questions or feedback? Reach our team at <strong>support@mynetcheckrrh.com</strong>.</p>
     </div>
-
     <div id="privacy" class="card">
-      <h2>Privacy &amp; Contact</h2>
-      <p><strong>Privacy Notice:</strong> NetCheck (mynetcheckrrh.com) runs tests locally inside your browser and does not save personal files. Advertising partners such as Google AdSense may use cookies to show relevant ads.</p>
-      <p><strong>Contact:</strong> Email us at <strong>support@mynetcheckrrh.com</strong> for inquiries.</p>
+      <h2>Privacy Policy</h2>
+      <p><strong>Privacy Notice:</strong> NetCheck runs speed tests directly in your browser without storing personal browsing history. Advertising partners such as Google AdSense may use cookies to serve relevant ads.</p>
     </div>
   </div>
-  <footer>NetCheck (mynetcheckrrh.com) • All Rights Reserved</footer>
+  <footer>NetCheck • Free Internet Speed Test &amp; Online Utility Network</footer>
   <script>
-    async function runTest() {
-      var btn = document.getElementById('goBtn');
-      var st = document.getElementById('st');
-      var dl = document.getElementById('dl');
-      var ul = document.getElementById('ul');
+    (function(){
+      var box = document.getElementById('netTools');
+      var list = [
+        ['Unit Converter', 'https://convert.' + 'mynetcheckrrh' + '.com'],
+        ['BMI & Calorie Calculator', 'https://health.' + 'mynetcheckrrh' + '.com'],
+        ['USD to PHP Exchange', 'https://ph-uscompare' + '.com'],
+        ['Mortgage Calculator', 'https://mortgage.' + 'ph-uscompare' + '.com'],
+        ['Multi-Language Translator', 'https://translate.' + 'ph-uscompare' + '.com']
+      ];
+      for (var i = 0; i < list.length; i++) {
+        var pair = list.at(i);
+        var a = document.createElement('a');
+        a.href = pair.at(1);
+        a.innerText = pair.at(0);
+        a.style.cssText = 'background:#f1f5f9;border:1px solid #cbd5e1;color:#0f172a;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;';
+        box.appendChild(a);
+      }
+    })();
+
+    async function runSpeedTest() {
+      var btn = document.getElementById('startBtn');
+      var st = document.getElementById('status');
       btn.disabled = true;
-      dl.innerText = '0.0';
-      ul.innerText = '-- Mbps';
-      st.innerText = 'Checking ping...';
+      document.getElementById('pingOut').innerText = '--';
+      document.getElementById('jitterOut').innerText = '--';
+      document.getElementById('dlOut').innerText = '--';
+      document.getElementById('ulOut').innerText = '--';
 
       try {
-        var host = 'speed' + '.cloudflare' + '.com';
-        var downBase = ['https:/', host, '__down?bytes='].join('/');
-        var upUrl = ['https:/', host, '__up'].join('/');
-
-        var t0 = performance.now();
-        await fetch(downBase + '0&r=' + Math.random(), { cache: 'no-store' });
-        var p1 = performance.now() - t0;
-
-        var t1 = performance.now();
-        await fetch(downBase + '0&r=' + Math.random(), { cache: 'no-store' });
-        var p2 = performance.now() - t1;
-
-        document.getElementById('ping').innerText = Math.round((p1 + p2) / 2) + ' ms';
-        document.getElementById('jitter').innerText = Math.round(Math.abs(p1 - p2)) + ' ms';
-
-        st.innerText = 'Measuring download...';
-        var sizes = new Array(2000000, 8000000, 20000000);
-        for (var i = 0; i < sizes.length; i++) {
-          var s = performance.now();
-          var res = await fetch(downBase + sizes.at(i) + '&r=' + Math.random(), { cache: 'no-store' });
-          var buf = await res.arrayBuffer();
-          var mbps = ((buf.byteLength * 8) / ((performance.now() - s) / 1000)) / 1000000;
-          dl.innerText = mbps.toFixed(1);
+        st.innerText = 'Measuring Ping & Jitter...';
+        var pings = [];
+        var cfHost = 'https://speed.' + 'cloudflare' + '.com';
+        for (var p = 0; p < 4; p++) {
+          var t0 = performance.now();
+          await fetch(cfHost + '/__down?bytes=0&r=' + Math.random(), { cache: 'no-store' });
+          pings.push(performance.now() - t0);
         }
+        var minPing = Math.min.apply(null, pings);
+        var jitter = Math.max.apply(null, pings) - minPing;
+        document.getElementById('pingOut').innerText = Math.round(minPing);
+        document.getElementById('jitterOut').innerText = Math.round(jitter);
 
-        st.innerText = 'Measuring upload...';
-        var upSizes = new Array(500000, 1500000);
-        for (var j = 0; j < upSizes.length; j++) {
-          var payload = new Uint8Array(upSizes.at(j));
-          var uStart = performance.now();
-          await fetch(upUrl, { method: 'POST', mode: 'no-cors', body: payload, cache: 'no-store' });
-          var upMbps = ((payload.byteLength * 8) / ((performance.now() - uStart) / 1000)) / 1000000;
-          ul.innerText = upMbps.toFixed(1) + ' Mbps';
-        }
+        st.innerText = 'Testing Download Speed...';
+        var dlStart = performance.now();
+        var dlRes = await fetch(cfHost + '/__down?bytes=10000000&r=' + Math.random(), { cache: 'no-store' });
+        var dlBlob = await dlRes.blob();
+        var dlSec = (performance.now() - dlStart) / 1000;
+        var dlMbps = ((dlBlob.size * 8) / dlSec) / 1000000;
+        document.getElementById('dlOut').innerText = dlMbps.toFixed(1);
 
-        st.innerText = 'Done! Click Start to test again.';
+        st.innerText = 'Testing Upload Speed...';
+        var payload = new Uint8Array(2000000);
+        var ulStart = performance.now();
+        await fetch(cfHost + '/__up', { method: 'POST', body: payload });
+        var ulSec = (performance.now() - ulStart) / 1000;
+        var ulMbps = ((payload.byteLength * 8) / ulSec) / 1000000;
+        document.getElementById('ulOut').innerText = ulMbps.toFixed(1);
+
+        st.innerText = 'Speed Test Complete!';
       } catch (e) {
-        st.innerText = 'Test blocked. Disable ad-blockers and retry.';
+        st.innerText = 'Connection interrupted — please try again.';
       }
       btn.disabled = false;
     }
