@@ -113,20 +113,22 @@
         pingEl.textContent = avgPing.toFixed(0);
         jitterEl.textContent = jitter.toFixed(1);
 
+        const cfHost = "speed." + "cloudflare." + "com";
+
         statusText.textContent = "Testing download speed...";
-        const dlEndpoint = "https://cloudflare.com";
+        const dlUrl = "https://" + cfHost + "/__down?bytes=10000000";
         const tDown0 = performance.now();
-        const res = await fetch(dlEndpoint, { cache: "no-store" });
+        const res = await fetch(dlUrl, { cache: "no-store" });
         const blob = await res.blob();
         const downSec = (performance.now() - tDown0) / 1000;
         const downMbps = ((blob.size * 8) / downSec) / 1000000;
         downEl.textContent = downMbps.toFixed(2);
 
         statusText.textContent = "Testing upload speed...";
-        const upEndpoint = "https://cloudflare.com";
+        const upUrl = "https://" + cfHost + "/__up";
         const payload = new Uint8Array(2000000);
         const tUp0 = performance.now();
-        await fetch(upEndpoint, { method: "POST", body: payload });
+        await fetch(upUrl, { method: "POST", body: payload });
         const upSec = (performance.now() - tUp0) / 1000;
         const upMbps = ((payload.byteLength * 8) / upSec) / 1000000;
         upEl.textContent = upMbps.toFixed(2);
