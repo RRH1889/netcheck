@@ -114,7 +114,7 @@
         jitterEl.textContent = jitter.toFixed(1);
 
         statusText.textContent = "Testing download speed...";
-        const dlEndpoint = "https://speed." + "https://cloudflare.com";
+        const dlEndpoint = "https://cloudflare.com";
         const tDown0 = performance.now();
         const res = await fetch(dlEndpoint, { cache: "no-store" });
         const blob = await res.blob();
@@ -123,7 +123,7 @@
         downEl.textContent = downMbps.toFixed(2);
 
         statusText.textContent = "Testing upload speed...";
-        const upEndpoint = "https://speed." + "https://cloudflare.com";
+        const upEndpoint = "https://cloudflare.com";
         const payload = new Uint8Array(2000000);
         const tUp0 = performance.now();
         await fetch(upEndpoint, { method: "POST", body: payload });
